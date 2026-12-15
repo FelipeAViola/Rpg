@@ -85,14 +85,17 @@ public final class AcaoTeste {
         ir(m,"volta2");ir(m,"ruinas");ir(m,"arena");
         conferir(m.getMapa().id()==4&&!m.getDialogo().isEmpty(),"Entrada cinematografica de Grom");m.escolher(1);
         MundoAcao.Inimigo grom=m.getInimigos().get(0);
-        m.getCorpo().posicionar(700,446);grom.estado=MundoAcao.EstadoIA.PREPARACAO;grom.tempo=.02;grom.padrao=2;
-        passos(m,.05);conferir(m.getPerigos().size()==3,"Grom invoca raizes telegrafadas na primeira fase");
-        grom.personagem.receberDano(280);grom.estado=MundoAcao.EstadoIA.PREPARACAO;grom.tempo=.01;grom.padrao=4;
-        passos(m,.02);conferir(m.getPerigos().size()==8,"Segunda fase amplia padrao de raizes");
-        grom.estado=MundoAcao.EstadoIA.PREPARACAO;grom.tempo=.01;grom.padrao=5;double antes=grom.corpo.x;
-        passos(m,.05);conferir(grom.investida>0&&Math.abs(grom.corpo.x-antes)<50,"Investida continua sem teleporte");
-        // Isola o acerto e a recompensa depois de validar os padroes temporais.
-        grom.investida=0;abater(m,"grom");conferir(m.getFatos().contains("grom"),"Derrota do chefe altera historia");
+        m.pularCenaGrom();m.getCorpo().posicionar(700,446);
+        // Padroes detalhados sao exercitados por GromCombateTeste. Aqui valida-se o fluxo da campanha.
+        for(int fase=1;fase<=3;fase++){
+            grom.grom.receberGolpe(99999,"fisico",true);
+            for(int n=0;n<1440;n++){
+                if(m.getHeroi().getVida()<m.getHeroi().getVidaTotal())new Pocao("Sonda","Teste de campanha",999).usar(m.getHeroi());
+                m.atualizar(1.0/120);
+            }
+            conferir(fase==3?!grom.vivo():grom.fase()==fase+1,"Grom preserva transicao/progressao da fase "+fase);
+        }
+        conferir(m.getFatos().contains("grom")&&grom.premiado,"Derrota cinematografica altera historia");
         ir(m,"selo");Properties escolhaPendente=m.dadosSave();m.escolher(1);conferir(m.isVitoria()&&m.getFatos().contains("restaurou"),"Final restaurar selo");
         MundoAcao alternativo=MundoAcao.carregar(new GerenciadorJogo(),escolhaPendente);alternativo.definirArquivoSave(pasta.resolve("alternativo.properties"));
         ir(alternativo,"selo");conferir(alternativo.getDialogo().equals("final"),"Save durante escolha permite retomar decisao");alternativo.escolher(2);

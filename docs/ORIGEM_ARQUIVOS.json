@@ -1,0 +1,35 @@
+{
+  "consolidacao": "2026-12-15",
+  "pacotes": [
+    {
+      "arquivo": "Ecos Do Vel.zip",
+      "bytes": 218248908,
+      "sha256": "06a72cf6d84aad9fee55d3406c64a18aef12be6bf65f9d7340c8b13c010ba3ec"
+    },
+    {
+      "arquivo": "Trabalho_Rpg.zip (dentro do ZIP do computador)",
+      "bytes": 212284093,
+      "sha256": "6f85058b79503d8d0c8e348910ebd4758049f79098af94f62b8996eabfd2a539"
+    },
+    {
+      "arquivo": "EcosDoVeu_Godot_Corrigido.zip",
+      "bytes": 7986428,
+      "sha256": "9c8326abf2fb8ee0499936b122b817537f36dd607039e16a26e7b0368ae45d41"
+    },
+    {
+      "arquivo": "EcosDoVeu_Integracao_VSCode_IA.zip",
+      "bytes": 5969,
+      "sha256": "067d2b6ddd2f467795dca6fb5506153fefc68e5d89f7ba7cc32dcdd5411df3cc"
+    },
+    {
+      "arquivo": "EcosDoVeu_Migracao_Unity.zip",
+      "bytes": 7976848,
+      "sha256": "4f81f1742a09c9a0a746d835e7782f4be994988b3125132200f8ad5399bb8424"
+    },
+    {
+      "arquivo": "Trabalho_Rpg_Java.zip",
+      "bytes": 213969242,
+      "sha256": "a69cea64d839049709cde83b847317407619dcc095a77e7703efe7be0ed20a11"
+    }
+  ]
+}

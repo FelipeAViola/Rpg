@@ -1,0 +1,795 @@
+{
+  "maps": [
+    {
+      "id": 0,
+      "name": "Vila de Eldoria",
+      "theme": "vila",
+      "width": 2400,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 2400.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 850.0,
+          "y": 390.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1110.0,
+          "y": 330.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "lia",
+          "type": "npc",
+          "name": "Lia, a cronista",
+          "x": 300.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "ferreiro",
+          "type": "loja",
+          "name": "Borin, o ferreiro",
+          "x": 720.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "mercador",
+          "type": "loja",
+          "name": "Mira, a mercadora",
+          "x": 1120.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "descanso0",
+          "type": "descanso",
+          "name": "Hospedaria / salvar",
+          "x": 1550.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "saida0",
+          "type": "saida",
+          "name": "Floresta dos Sussurros",
+          "x": 2260.0,
+          "y": 500.0,
+          "destination": 1
+        }
+      ],
+      "enemies": []
+    },
+    {
+      "id": 1,
+      "name": "Floresta dos Sussurros",
+      "theme": "floresta",
+      "width": 3900,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 1560.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 1750.0,
+          "y": 500.0,
+          "w": 2150.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 560.0,
+          "y": 395.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 910.0,
+          "y": 315.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1310.0,
+          "y": 390.0,
+          "w": 240.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1580.0,
+          "y": 405.0,
+          "w": 150.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 2020.0,
+          "y": 380.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 2360.0,
+          "y": 300.0,
+          "w": 210.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 2770.0,
+          "y": 410.0,
+          "w": 100.0,
+          "h": 90.0,
+          "oneWay": false
+        },
+        {
+          "x": 3070.0,
+          "y": 360.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "volta1",
+          "type": "saida",
+          "name": "Eldoria",
+          "x": 85.0,
+          "y": 500.0,
+          "destination": 0
+        },
+        {
+          "id": "erva1",
+          "type": "coleta",
+          "name": "Erva lunar",
+          "x": 1040.0,
+          "y": 315.0,
+          "destination": -1
+        },
+        {
+          "id": "bau1",
+          "type": "bau",
+          "name": "Bau na copa",
+          "x": 2450.0,
+          "y": 300.0,
+          "destination": -1
+        },
+        {
+          "id": "caverna",
+          "type": "saida",
+          "name": "Caverna do Eco",
+          "x": 2070.0,
+          "y": 500.0,
+          "destination": 2
+        },
+        {
+          "id": "descanso1",
+          "type": "descanso",
+          "name": "Fogueira da trilha",
+          "x": 2960.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "ruinas",
+          "type": "saida",
+          "name": "Ruinas das Raizes",
+          "x": 3770.0,
+          "y": 500.0,
+          "destination": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "osso1",
+          "type": "soldado",
+          "x": 680.0,
+          "y": 440.0
+        },
+        {
+          "id": "osso2",
+          "type": "arqueiro",
+          "x": 1230.0,
+          "y": 440.0
+        },
+        {
+          "id": "osso3",
+          "type": "escudo",
+          "x": 2520.0,
+          "y": 440.0
+        },
+        {
+          "id": "osso4",
+          "type": "veloz",
+          "x": 2660.0,
+          "y": 440.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Caverna do Eco",
+      "theme": "caverna",
+      "width": 2700,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 2700.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 400.0,
+          "y": 390.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 760.0,
+          "y": 300.0,
+          "w": 190.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1160.0,
+          "y": 380.0,
+          "w": 120.0,
+          "h": 120.0,
+          "oneWay": false
+        },
+        {
+          "x": 1460.0,
+          "y": 350.0,
+          "w": 200.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1790.0,
+          "y": 280.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 2250.0,
+          "y": 385.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "volta2",
+          "type": "saida",
+          "name": "Floresta",
+          "x": 100.0,
+          "y": 500.0,
+          "destination": 1
+        },
+        {
+          "id": "irmao",
+          "type": "npc",
+          "name": "Tomas, o explorador",
+          "x": 620.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "erva2",
+          "type": "coleta",
+          "name": "Erva lunar",
+          "x": 850.0,
+          "y": 300.0,
+          "destination": -1
+        },
+        {
+          "id": "bau2",
+          "type": "bau",
+          "name": "Arma do explorador",
+          "x": 1890.0,
+          "y": 280.0,
+          "destination": -1
+        },
+        {
+          "id": "reliquia",
+          "type": "reliquia",
+          "name": "Memoria do primeiro selo",
+          "x": 2500.0,
+          "y": 500.0,
+          "destination": -1
+        }
+      ],
+      "enemies": [
+        {
+          "id": "eco1",
+          "type": "mago",
+          "x": 960.0,
+          "y": 440.0
+        },
+        {
+          "id": "eco2",
+          "type": "voador",
+          "x": 1550.0,
+          "y": 300.0
+        },
+        {
+          "id": "sentinela",
+          "type": "miniboss",
+          "x": 2180.0,
+          "y": 410.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Ruinas das Raizes",
+      "theme": "ruinas",
+      "width": 2600,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 2600.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 420.0,
+          "y": 390.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 760.0,
+          "y": 305.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1170.0,
+          "y": 385.0,
+          "w": 210.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1520.0,
+          "y": 300.0,
+          "w": 200.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1810.0,
+          "y": 420.0,
+          "w": 100.0,
+          "h": 80.0,
+          "oneWay": false
+        }
+      ],
+      "points": [
+        {
+          "id": "volta3",
+          "type": "saida",
+          "name": "Floresta",
+          "x": 95.0,
+          "y": 500.0,
+          "destination": 1
+        },
+        {
+          "id": "atalho",
+          "type": "atalho",
+          "name": "Ponte antiga",
+          "x": 1980.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "descanso3",
+          "type": "descanso",
+          "name": "Altar das raizes",
+          "x": 2150.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "arena",
+          "type": "saida",
+          "name": "Santuario de Grom",
+          "x": 2460.0,
+          "y": 500.0,
+          "destination": 4
+        }
+      ],
+      "enemies": [
+        {
+          "id": "ruina1",
+          "type": "soldado",
+          "x": 520.0,
+          "y": 440.0
+        },
+        {
+          "id": "ruina2",
+          "type": "arqueiro",
+          "x": 1250.0,
+          "y": 440.0
+        },
+        {
+          "id": "ruina3",
+          "type": "escudo",
+          "x": 1440.0,
+          "y": 440.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Santuario de Grom",
+      "theme": "arena",
+      "width": 1500,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 1500.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 360.0,
+          "y": 365.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 960.0,
+          "y": 365.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "volta4",
+          "type": "saida",
+          "name": "Ruinas",
+          "x": 75.0,
+          "y": 500.0,
+          "destination": 3
+        },
+        {
+          "id": "selo",
+          "type": "selo",
+          "name": "Primeiro selo",
+          "x": 1230.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "canais",
+          "type": "saida",
+          "name": "Canais do Sino",
+          "x": 1410.0,
+          "y": 500.0,
+          "destination": 5
+        }
+      ],
+      "enemies": [
+        {
+          "id": "grom",
+          "type": "chefe",
+          "x": 1070.0,
+          "y": 340.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Canais do Sino",
+      "theme": "canais",
+      "width": 2860,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 990.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 1170.0,
+          "y": 500.0,
+          "w": 1690.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 510.0,
+          "y": 397.0,
+          "w": 210.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 985.0,
+          "y": 420.0,
+          "w": 181.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1330.0,
+          "y": 400.0,
+          "w": 210.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1670.0,
+          "y": 315.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1920.0,
+          "y": 392.0,
+          "w": 210.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "volta5",
+          "type": "saida",
+          "name": "Santuário de Grom",
+          "x": 75.0,
+          "y": 500.0,
+          "destination": 4
+        },
+        {
+          "id": "bau3",
+          "type": "bau",
+          "name": "Baú do sineiro",
+          "x": 1750.0,
+          "y": 315.0,
+          "destination": -1
+        },
+        {
+          "id": "placaSino",
+          "type": "inscricao",
+          "name": "Inscrição do canal",
+          "x": 2160.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "descanso5",
+          "type": "descanso",
+          "name": "Fogueira do canal",
+          "x": 2410.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "campanario",
+          "type": "saida",
+          "name": "Campanário Submerso",
+          "x": 2730.0,
+          "y": 500.0,
+          "destination": 6
+        }
+      ],
+      "enemies": [
+        {
+          "id": "canal1",
+          "type": "veloz",
+          "x": 610.0,
+          "y": 440.0
+        },
+        {
+          "id": "canal2",
+          "type": "voador",
+          "x": 1280.0,
+          "y": 315.0
+        },
+        {
+          "id": "canal3",
+          "type": "arqueiro",
+          "x": 1750.0,
+          "y": 445.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Campanário Submerso",
+      "theme": "campanario",
+      "width": 1620,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 1620.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 420.0,
+          "y": 393.0,
+          "w": 150.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1070.0,
+          "y": 374.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "volta6",
+          "type": "saida",
+          "name": "Canais do Sino",
+          "x": 75.0,
+          "y": 500.0,
+          "destination": 5
+        },
+        {
+          "id": "seloSino",
+          "type": "seloMaior",
+          "name": "Segundo selo",
+          "x": 1235.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "arquivo",
+          "type": "saida",
+          "name": "Arquivo do Breu",
+          "x": 1500.0,
+          "y": 500.0,
+          "destination": 7
+        }
+      ],
+      "enemies": [
+        {
+          "id": "vespera",
+          "type": "vespera",
+          "x": 965.0,
+          "y": 395.0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Arquivo do Breu",
+      "theme": "arquivo",
+      "width": 2850,
+      "blocks": [
+        {
+          "x": 0.0,
+          "y": 500.0,
+          "w": 2850.0,
+          "h": 150.0,
+          "oneWay": false
+        },
+        {
+          "x": 440.0,
+          "y": 395.0,
+          "w": 220.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 790.0,
+          "y": 317.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 1880.0,
+          "y": 394.0,
+          "w": 180.0,
+          "h": 16,
+          "oneWay": true
+        },
+        {
+          "x": 2320.0,
+          "y": 394.0,
+          "w": 190.0,
+          "h": 16,
+          "oneWay": true
+        }
+      ],
+      "points": [
+        {
+          "id": "volta7",
+          "type": "saida",
+          "name": "Campanário",
+          "x": 75.0,
+          "y": 500.0,
+          "destination": 6
+        },
+        {
+          "id": "placaArquivo",
+          "type": "inscricao",
+          "name": "Registro de Malachar",
+          "x": 520.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "descanso7",
+          "type": "descanso",
+          "name": "Última lanterna",
+          "x": 1450.0,
+          "y": 500.0,
+          "destination": -1
+        },
+        {
+          "id": "seloArquivo",
+          "type": "seloMaior",
+          "name": "Terceiro selo",
+          "x": 2680.0,
+          "y": 500.0,
+          "destination": -1
+        }
+      ],
+      "enemies": [
+        {
+          "id": "arquivo1",
+          "type": "escudo",
+          "x": 720.0,
+          "y": 440.0
+        },
+        {
+          "id": "arquivo2",
+          "type": "mago",
+          "x": 1080.0,
+          "y": 440.0
+        },
+        {
+          "id": "arquivista",
+          "type": "arquivista",
+          "x": 2260.0,
+          "y": 395.0
+        }
+      ]
+    }
+  ]
+}

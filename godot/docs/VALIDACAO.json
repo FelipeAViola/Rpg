@@ -1,0 +1,19 @@
+{
+  "engine": "Godot 4.6.3 Standard",
+  "mode": "headless Linux",
+  "rules_checks_passed": 168,
+  "ui_buttons_in_bounds": 41,
+  "classic_campaigns_completed": [
+    "GUERREIRO",
+    "MAGO"
+  ],
+  "original_image_hashes_verified": 36,
+  "maps": 8,
+  "geometry_blocks": 44,
+  "interaction_points": 35,
+  "encounters": 18,
+  "atlas_frames": 64,
+  "human_visual_review": false,
+  "physical_gamepad_test": false,
+  "windows_export_test": false
+}

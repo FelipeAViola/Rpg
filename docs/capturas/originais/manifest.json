@@ -1,0 +1,24 @@
+[
+  {
+    "arquivo": "grom-chao-antes-estados.gif",
+    "bytes": 24061693,
+    "sha256": "0371c7343f0910b176028bc5c00272a4482f30c4fa80724f85c0b62c6b5b3000",
+    "partes": [
+      "grom-chao-antes-estados.gif.part01",
+      "grom-chao-antes-estados.gif.part02",
+      "grom-chao-antes-estados.gif.part03",
+      "grom-chao-antes-estados.gif.part04"
+    ]
+  },
+  {
+    "arquivo": "grom-chao-depois-estados.gif",
+    "bytes": 24282696,
+    "sha256": "2083237f75b0ea0181645894441c1a4803b143531271c4f000a143f1bc3fd1c0",
+    "partes": [
+      "grom-chao-depois-estados.gif.part01",
+      "grom-chao-depois-estados.gif.part02",
+      "grom-chao-depois-estados.gif.part03",
+      "grom-chao-depois-estados.gif.part04"
+    ]
+  }
+]

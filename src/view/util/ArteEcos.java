@@ -94,6 +94,8 @@ public final class ArteEcos {
         g.dispose();
     }
     public static void monstro(Graphics2D original,MundoAcao.Inimigo i,double tempo){
+        if(i.tipo.equals("soldado")){ArteVegetal.desenhar(original,i);return;}
+        if(i.chefe()){ArteGrom.desenhar(original,i);return;}
         if(i.clarão<=0){desenharMonstro(original,i,tempo);return;}
         java.awt.image.BufferedImage imagem=new java.awt.image.BufferedImage(280,250,java.awt.image.BufferedImage.TYPE_INT_ARGB);
         Graphics2D quadro=imagem.createGraphics();
@@ -103,6 +105,7 @@ public final class ArteEcos {
         original.drawImage(imagem,flash,(int)i.corpo.centroX()-140,(int)i.corpo.base()-244);
     }
     private static void desenharMonstro(Graphics2D original,MundoAcao.Inimigo i,double tempo){
+        if(i.vegetal()){ ArteVegetal.desenhar(original,i); return; }
         CorpoPlataforma c=i.corpo;
         Graphics2D g=(Graphics2D)original.create();g.translate(c.centroX(),c.base());
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);

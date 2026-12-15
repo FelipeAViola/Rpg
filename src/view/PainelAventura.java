@@ -16,12 +16,24 @@ public final class PainelAventura extends JPanel {
     private final Set<String> teclas=new HashSet<>();
     private final javax.swing.Timer loop;
     private long anterior;
-    private double acumulador,camera,tempo;
+    private double acumulador,camera,tempo,zoom=1;
     private String painel="";
     private int introducao,selecionado;
+    private final MenuCasaLia menuCasa=new MenuCasaLia();
+    private String ultimoMenuCasa="";
+    private int mapaCamera=-1;
+    private final ControleXbox controle=new ControleXbox();
+    private int botoesControle;
+    private boolean usandoControle;
     private AnimadorPersonagem animador=new AnimadorPersonagem();
     private final HudAventura hudNovo=new HudAventura();
     private boolean efeitosAmbiente=true;
+    private boolean depurarGrom=Boolean.getBoolean("ecos.debug.grom");
+    private java.awt.image.BufferedImage fundoArena;
+    private int cameraFundoArena=Integer.MIN_VALUE;
+    private long amostraFps=System.nanoTime();
+    private int pinturas;
+    private double pinturasPorSegundo,milissegundosPintura;
     private static final Color OURO=new Color(236,209,153), TEXTO=new Color(221,232,235);
     private static final String[] INTRO={
         "Treze guardioes selaram a passagem entre os vivos e o Veu.",
@@ -30,21 +42,34 @@ public final class PainelAventura extends JPanel {
     };
     public PainelAventura(TelaPrincipal tela){
         this.tela=tela;setFocusable(true);setFocusTraversalKeysEnabled(false);setBackground(new Color(12,22,33));
-        String[] nomes={"A","D","LEFT","RIGHT","DOWN","S","SPACE","J","K","L","SHIFT","E","I","M","O","ESCAPE","ENTER","H","R","U","UP","Z","X","V","1","2","3","4","5","6","7","8","9"};
-        for(String nome:nomes){ligar("pressed "+nome,()->pressionar(nome));ligar("released "+nome,()->soltar(nome));}
+        String[] nomes={"A","D","LEFT","RIGHT","DOWN","S","SPACE","J","K","L","SHIFT","E","I","M","O","ESCAPE","ENTER","H","R","U","UP","Z","X","V","F3","F4","F5","F6","F8","1","2","3","4","5","6","7","8","9"};
+        for(String nome:nomes){ligar("pressed "+nome,()->{usandoControle=false;pressionar(nome);});ligar("released "+nome,()->soltar(nome));}
         addHierarchyListener(e->{if(!isShowing())limparTeclas();});
         addMouseListener(new MouseAdapter(){@Override public void mousePressed(MouseEvent e){mouse(e.getX(),e.getY());}});
         loop=new javax.swing.Timer(16,e->quadro());loop.setCoalesce(true);
     }
     private void ligar(String tecla,Runnable acao){getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(tecla),tecla);getActionMap().put(tecla,new AbstractAction(){public void actionPerformed(ActionEvent e){if(isShowing()&&mundo!=null)acao.run();}});}
-    public void aoExibir(MundoAcao novo){mundo=novo;animador=new AnimadorPersonagem();camera=Math.max(0,Math.min(novo.getMapa().largura()-960,novo.getCorpo().x-350));painel="";introducao=0;limparTeclas();anterior=System.nanoTime();acumulador=0;loop.start();requestFocusInWindow();repaint();}
+    public void aoExibir(MundoAcao novo){zoom=1;mundo=novo;animador=new AnimadorPersonagem();camera=Math.max(0,Math.min(novo.getMapa().largura()-960,novo.getCorpo().x-350));mapaCamera=novo.getMapa().id();painel="";introducao=0;ultimoMenuCasa="";limparTeclas();if(novo.naCasaLia()||mapaCamera==0)CenarioCasaLia.preparar();animador.atualizar(novo,1.0/120);anterior=System.nanoTime();acumulador=0;loop.start();requestFocusInWindow();repaint();}
     public void encerrar(){loop.stop();limparTeclas();AudioEcos.encerrar();}
     private void limparTeclas(){teclas.clear();if(mundo!=null){MundoAcao.Comandos c=mundo.getComandos();c.esquerda=c.direita=c.correr=c.defender=c.baixo=false;c.limparEventos();}}
     private void pressionar(String tecla){
         if(!teclas.add(tecla))return;
+        if(mundo.getAcaoResidencia()!=null)return;
+        if(tecla.equals("F3")){depurarGrom=!depurarGrom;repaint();return;}
+        if(tecla.equals("ENTER"))mundo.pularCenaGrom();
+        if(mundo.isLaboratorioGrom()&&tecla.matches("F[4568]")){
+            for(var i:mundo.getInimigos())if(i.grom!=null)switch(tecla){
+                case "F4"->i.grom.depurarFase(i.grom.fase()%3+1);
+                case "F5"->i.grom.reiniciar();
+                case "F6"->i.grom.depurarAtaque(CombateGrom.Ataque.values()[(i.grom.ataque().ordinal()+1)%CombateGrom.Ataque.values().length]);
+                case "F8"->i.grom.pularApresentacao();
+            }
+            return;
+        }
         if(mundo.isIntroducao()){if(tecla.equals("ENTER")||tecla.equals("E")){if(++introducao>=INTRO.length)mundo.finalizarIntroducao();}return;}
         if(!mundo.getHeroi().personagemVivo()){if(tecla.equals("ENTER")){mundo.respawn();camera=Math.max(0,mundo.getCorpo().x-350);}return;}
         if(mundo.isVitoria()){if(tecla.equals("ENTER")||tecla.equals("ESCAPE"))tela.mostrarInicioEcos();return;}
+        if(MenuCasaLia.aberto(mundo)){menuCasa.tecla(mundo,tecla);return;}
         if(!mundo.getDialogo().isEmpty()){
             if(tecla.matches("[123]"))mundo.escolher(Integer.parseInt(tecla));
             else if(tecla.equals("ENTER")&&!mundo.getDialogo().equals("final"))mundo.escolher(1);
@@ -63,7 +88,7 @@ public final class PainelAventura extends JPanel {
             if(painel.equals("inventario")){
                 if(tecla.equals("UP"))selecionado=Math.max(0,selecionado-1);
                 if(tecla.equals("DOWN"))selecionado=Math.min(mundo.getBolsa().listarItens().size()-1,selecionado+1);
-                if(tecla.equals("ENTER"))mundo.usarItem(selecionado);
+                if(tecla.equals("ENTER"))usarItemInventario(selecionado);
             }
             return;
         }
@@ -72,64 +97,144 @@ public final class PainelAventura extends JPanel {
         movimento();
     }
     private void soltar(String tecla){teclas.remove(tecla);if(mundo!=null&&tecla.equals("SPACE"))mundo.getComandos().soltarPulo=true;movimento();}
-    private void movimento(){if(mundo==null)return;MundoAcao.Comandos c=mundo.getComandos();c.esquerda=teclas.contains("A")||teclas.contains("LEFT");c.direita=teclas.contains("D")||teclas.contains("RIGHT");c.baixo=teclas.contains("DOWN")||teclas.contains("S");c.correr=teclas.contains("SHIFT");c.defender=teclas.contains("L");}
+    private void movimento(){
+        if(mundo==null)return;
+        MundoAcao.Comandos c=mundo.getComandos();
+        int botoes=painel.isEmpty()&&mundo.getDialogo().isEmpty()?botoesControle:0;
+        c.esquerda=teclas.contains("A")||teclas.contains("LEFT")||(botoes&ControleXbox.ESQUERDA)!=0;
+        c.direita=teclas.contains("D")||teclas.contains("RIGHT")||(botoes&ControleXbox.DIREITA)!=0;
+        c.baixo=teclas.contains("DOWN")||teclas.contains("S")||(botoes&ControleXbox.BAIXO)!=0;
+        c.correr=teclas.contains("SHIFT");
+        c.defender=teclas.contains("L")||(botoes&ControleXbox.LB)!=0;
+    }
+
+    private void lerControle(){
+        int atual=controle.botoes();
+        if(atual==ControleXbox.DESCONECTADO){
+            if(botoesControle!=0){botoesControle=0;movimento();}
+            usandoControle=false;
+            return;
+        }
+        int anterior=botoesControle,novos=atual&~anterior;
+        botoesControle=atual;
+        if(novos!=0)usandoControle=true;
+        if(mundo.getAcaoResidencia()!=null)return;
+        boolean menu=MenuCasaLia.aberto(mundo)||!painel.isEmpty()||!mundo.getDialogo().isEmpty();
+        if(menu){
+            if((novos&ControleXbox.CIMA)!=0)teclaControle("UP");
+            if((novos&ControleXbox.BAIXO)!=0)teclaControle("DOWN");
+            if((novos&ControleXbox.ESQUERDA)!=0)teclaControle("LEFT");
+            if((novos&ControleXbox.DIREITA)!=0)teclaControle("RIGHT");
+        }
+        if((novos&ControleXbox.B)!=0)teclaControle("ESCAPE");
+        else if((novos&ControleXbox.A)!=0)
+            teclaControle(menu||mundo.isIntroducao()||mundo.isVitoria()||!mundo.getHeroi().personagemVivo()?"ENTER":"E");
+        else if((novos&ControleXbox.MENU)!=0)teclaControle("ESCAPE");
+        else if((novos&ControleXbox.Y)!=0&&!MenuCasaLia.aberto(mundo))teclaControle("I");
+        else if((novos&ControleXbox.X)!=0)teclaControle("J");
+        else if((novos&ControleXbox.RB)!=0)teclaControle("SPACE");
+        if((anterior&ControleXbox.RB)!=0&&(atual&ControleXbox.RB)==0)mundo.getComandos().soltarPulo=true;
+        if(atual!=anterior)movimento();
+    }
+
+    private void teclaControle(String tecla){
+        if(teclas.contains(tecla))return;
+        pressionar(tecla);
+        teclas.remove(tecla);
+    }
     private void opcaoPausa(int opcao){switch(opcao){case 1->painel="";case 2->mundo.salvar();case 3->mundo.setDificil(!mundo.isDificil());case 4->AudioEcos.setAtivo(!AudioEcos.isAtivo());case 5->{mundo.salvar();tela.mostrarInicioEcos();}default->{}}limparTeclas();}
     private void mouse(int x,int y){
         Point2D ponto=Viewport.ajustar(getWidth(),getHeight()).converter(x,y);
         if(ponto.getX()<0||ponto.getX()>1280||ponto.getY()<0||ponto.getY()>720)return;
         x=(int)((ponto.getX()-64)/1.2);y=(int)(ponto.getY()/1.2);
         requestFocusInWindow();if(mundo==null)return;
+        usandoControle=false;
+        if(mundo.getAcaoResidencia()!=null)return;
         if(mundo.isIntroducao()){if(++introducao>=INTRO.length)mundo.finalizarIntroducao();return;}
         if(mundo.isVitoria()){tela.mostrarInicioEcos();return;}
         if(!mundo.getHeroi().personagemVivo()){mundo.respawn();return;}
+        if(MenuCasaLia.aberto(mundo)){menuCasa.mouse(mundo,x,y);return;}
         if(!mundo.getDialogo().isEmpty()){int opcao=(y-389)/37+1;if(y>=389&&opcao<=mundo.opcoesDialogo().size())mundo.escolher(opcao);return;}
         if(painel.equals("pausa")){int opcao=(y-226)/42+1;if(y>=226&&opcao<=5)opcaoPausa(opcao);return;}
-        if(painel.equals("inventario")&&y>=195&&y<475){int linha=(y-195)/35+Math.max(0,selecionado-7);if(linha<mundo.getBolsa().listarItens().size()){selecionado=linha;mundo.usarItem(linha);}}
+        if(painel.equals("inventario")&&y>=195&&y<475){int linha=(y-195)/35+Math.max(0,selecionado-7);if(linha<mundo.getBolsa().listarItens().size()){selecionado=linha;usarItemInventario(linha);}}
+    }
+    private void usarItemInventario(int indice){
+        mundo.usarItem(indice);
+        if(mundo.getAcaoResidencia()!=null){painel="";movimento();}
+        selecionado=Math.max(0,Math.min(selecionado,mundo.getBolsa().listarItens().size()-1));
     }
     private void quadro(){
         long agora=System.nanoTime();double dt=Math.min(.1,(agora-anterior)/1e9);anterior=agora;
         if(!isShowing()||mundo==null){loop.stop();return;}
-        if(!tela.isFocused()){if(!mundo.isIntroducao())painel="pausa";limparTeclas();acumulador=0;repaint();return;}
+        if(!tela.isFocused()){if(!mundo.isIntroducao()&&mundo.getAcaoResidencia()==null&&!MenuCasaLia.aberto(mundo))painel="pausa";limparTeclas();acumulador=0;repaint();return;}
+        lerControle();
         tempo+=dt;
         if(painel.isEmpty()){
             acumulador+=dt;while(acumulador>=1.0/120){mundo.atualizar(1.0/120);acumulador-=1.0/120;}
-            double alvo=Math.max(0,Math.min(mundo.getMapa().largura()-960,mundo.getCorpo().centroX()-390));
-            if(mundo.getDialogo().equals("entradaGrom"))alvo=mundo.getMapa().largura()-960;
-            camera+=(alvo-camera)*Math.min(1,dt*7);camera=Math.max(0,Math.min(mundo.getMapa().largura()-960,camera));
-            AudioEcos.tocar(mundo.consumirSom());
+            String atual=MenuCasaLia.aberto(mundo)?mundo.getDialogo():"";
+            if(!atual.equals(ultimoMenuCasa)){menuCasa.abrir();ultimoMenuCasa=atual;}
+            int mapaAtual=mundo.getMapa().id();
+            if(mapaAtual!=mapaCamera){
+                if(mundo.naCasaLia()||mapaCamera==RegiaoEldoria.CASA_LIA){camera=0;zoom=1;}
+                mapaCamera=mapaAtual;
+            }
+            double alvoZoom=1, foco=mundo.getCorpo().centroX()-390;
+            for(var chefe:mundo.getInimigos())if(chefe.grom!=null&&chefe.grom.estado()!=CombateGrom.Estado.DERROTADO) {
+                var enquadramento=CameraGrom.calcular(chefe,mundo.getCorpo(),mundo.getMapa().largura());
+                alvoZoom=enquadramento.zoom();foco=enquadramento.camera();
+            }
+            zoom+=(alvoZoom-zoom)*(1-Math.exp(-dt*(alvoZoom<zoom?6:2.5)));
+            double limite=Math.max(0,mundo.getMapa().largura()-960/zoom);
+            double alvo=Math.max(0,Math.min(limite,foco));
+            camera+=(alvo-camera)*(1-Math.exp(-dt*7));camera=Math.max(0,Math.min(limite,camera));            AudioEcos.tocar(mundo.consumirSom());
             AudioEcos.atualizarAmbiente(mundo.getMapa().tema(),mundo.getInimigos().stream().anyMatch(i->i.chefe()&&i.vivo()));
             animador.atualizar(mundo,dt);
         }else acumulador=0;
         repaint();
     }
     @Override protected void paintComponent(Graphics original){
+        long inicioPintura=System.nanoTime();
         super.paintComponent(original);if(mundo==null)return;
         Graphics2D g=(Graphics2D)original.create();AssetManager.preparar(g);
         g.setColor(Color.BLACK);g.fillRect(0,0,getWidth(),getHeight());
         Viewport viewport=Viewport.ajustar(getWidth(),getHeight());
         g.translate(viewport.x(),viewport.y());g.scale(viewport.escala(),viewport.escala());g.clipRect(0,0,1280,720);
         Graphics2D ambiente=(Graphics2D)g.create();ambiente.scale(4.0/3,4.0/3);ambiente.translate(0,-40);
-        CenarioRaizes.fundo(ambiente,mundo.getMapa(),camera,tempo,efeitosAmbiente);
+        if(mundo.naCasaLia()) CenarioCasaLia.fundo(ambiente);
+        else if(mundo.getMapa().id()==4){
+            // Matte estatico exclusivo da arena. Neblina de frente e efeitos de combate continuam temporais.
+            int chaveCamera=(int)Math.round(camera/3)*3;
+            if(fundoArena==null)fundoArena=new java.awt.image.BufferedImage(960,650,java.awt.image.BufferedImage.TYPE_INT_RGB);
+            if(chaveCamera!=cameraFundoArena){Graphics2D fundo=fundoArena.createGraphics();fundo.setColor(new Color(12,22,33));fundo.fillRect(0,0,960,650);
+                CenarioRaizes.fundo(fundo,mundo.getMapa(),chaveCamera,tempo,false);fundo.dispose();cameraFundoArena=chaveCamera;}
+            ambiente.drawImage(fundoArena,0,0,null);
+        }else CenarioRaizes.fundo(ambiente,mundo.getMapa(),camera,tempo,efeitosAmbiente);
         Graphics2D cena=(Graphics2D)ambiente.create();
+        cena.translate(0,500);cena.scale(zoom,zoom);cena.translate(0,-500);
         double tremor=mundo.getTremor()*12;
         cena.translate(-Math.floor(camera)+Math.sin(tempo*155)*tremor,Math.cos(tempo*127)*tremor*.55);
-        CenarioRaizes.terreno(cena,mundo.getMapa(),tempo);pontos(cena);
+        if(mundo.naCasaLia()){
+            cena.translate((960-RegiaoEldoria.LARGURA_CASA_LIA)/2.0,-39);
+            CenarioCasaLia.sala(cena,mundo,tempo,efeitosAmbiente);
+        }else{CenarioRaizes.terreno(cena,mundo.getMapa(),tempo);pontos(cena);}
+        for(var i:mundo.getInimigos())if(i.grom!=null)AnimadorGrom.arena(cena,i,depurarGrom);
         for(MundoAcao.Perigo perigo:mundo.getPerigos()){
             int x=(int)perigo.x;
             if(perigo.espera>0){cena.setColor(new Color(255,109,86,70));cena.fillOval(x-29,490,58,10);cena.setColor(new Color(255,164,119));cena.drawOval(x-29,490,58,10);}
             else{cena.setColor(new Color(111,103,60));cena.fillPolygon(new int[]{x-25,x-8,x+2,x+10,x+25},new int[]{500,468,421,468,500},5);}
         }
         for(MundoAcao.Inimigo i:mundo.getInimigos()){
-            if(!i.vivo()&&i.morte>1)continue;ArteEcos.monstro(cena,i,tempo);
+            if(i.grom==null&&!i.vivo()&&i.morte>1)continue;ArteEcos.monstro(cena,i,tempo);
             if(i.vivo()){
-                if(!i.chefe())barra(cena,(int)i.corpo.centroX()-25,(int)i.corpo.y-17,50,5,i.personagem.getVida()/(double)i.personagem.getVidaTotal(),new Color(209,96,98));
-                if(i.estado==MundoAcao.EstadoIA.PREPARACAO){texto(cena,"!",(int)i.corpo.centroX()-4,(int)i.corpo.y-26,25,new Color(255,199,115));cena.setColor(new Color(238,103,88,75));cena.fillOval((int)i.corpo.x-15,(int)i.corpo.base()-4,(int)i.corpo.largura+30,9);}
+                double topo=i.tipo.equals("soldado")?AnimadorSoldadoRaizes.topo(i)-12:i.corpo.y-17;
+                if(!i.chefe())barra(cena,(int)i.corpo.centroX()-25,(int)topo,50,5,i.personagem.getVida()/(double)i.personagem.getVidaTotal(),new Color(209,96,98));
+                if(i.estado==MundoAcao.EstadoIA.PREPARACAO){texto(cena,"!",(int)i.corpo.centroX()-4,(int)topo-9,25,new Color(255,199,115));cena.setColor(new Color(238,103,88,75));cena.fillOval((int)i.corpo.x-15,(int)i.corpo.base()-4,(int)i.corpo.largura+30,9);}
                 if(i.lentidao>0){cena.setColor(new Color(126,213,246,100));cena.drawRect((int)i.corpo.x-2,(int)i.corpo.y-2,(int)i.corpo.largura+4,(int)i.corpo.altura+4);}
             }
         }
         CorpoPlataforma c=mundo.getCorpo();
         boolean visivel=mundo.getInvulneravel()<=0||((int)(tempo*15))%2==0;
-        if(visivel){
+        if((visivel || mundo.poseCama()>0)&&!animador.desenharAcaoResidencia(cena,mundo)){
             animador.desenhar(cena,c.centroX(),c.base(),mundo.getDirecao());
         }
         if(mundo.isMago())EfeitosMagia.personagem(cena,mundo,tempo);
@@ -140,26 +245,36 @@ public final class PainelAventura extends JPanel {
             EfeitosMagia.projetil(cena,p,tempo);
         }
         for(MundoAcao.Efeito e:mundo.getEfeitos()){
+            if(e.tipo.startsWith("grom-")){AnimadorGrom.efeito(cena,e);continue;}
             double progresso=1-e.vida/e.total;int px=(int)e.x,py=(int)e.y;
             Color cor=e.tipo.equals("impacto-fogo")?new Color(255,164,68):e.tipo.equals("impacto-gelo")?new Color(168,237,255):e.tipo.equals("dano")?new Color(255,130,140):e.tipo.equals("cura")?new Color(142,234,190):new Color(142,222,255);
             cena.setColor(new Color(cor.getRed(),cor.getGreen(),cor.getBlue(),(int)(e.vida/e.total*200)));
             for(int k=0;k<12;k++){double a=k*2.399;int raio=(int)(progresso*55);cena.fillRect(px+(int)(Math.cos(a)*raio),py+20+(int)(Math.sin(a)*raio),3,3);}
             texto(cena,e.texto,px-12,py-(int)(progresso*30),16,cor);
         }
+        if(depurarGrom)for(var i:mundo.getInimigos())if(i.grom!=null&&i.grom.estado()!=CombateGrom.Estado.DERROTADO)ArteGrom.desenharDepuracao(cena,i,mundo.getMapa());
         cena.dispose();
-        if(efeitosAmbiente)CenarioRaizes.frente(ambiente,camera,tempo);ambiente.dispose();
+        if(efeitosAmbiente&&!mundo.naCasaLia())CenarioRaizes.frente(ambiente,camera,tempo);ambiente.dispose();
         g.setPaint(new GradientPaint(0,600,new Color(7,13,22,0),0,720,new Color(7,13,22,215)));g.fillRect(0,600,1280,120);
         hudNovo.desenhar(g,mundo,tela.getJogo(),tempo);
+        if(mundo.isLaboratorioGrom())texto(g,Boolean.getBoolean("ecos.grom.captura")?"ENSAIO CONTROLADO / quadros do painel":String.format(java.util.Locale.ROOT,"%.1f pinturas/s | paint %.2f ms",pinturasPorSegundo,milissegundosPintura),270,610,11,Color.CYAN);
         RegiaoEldoria.Ponto proximo=mundo.pontoProximo();
         Graphics2D interfaceLegada=(Graphics2D)g.create();interfaceLegada.translate(64,0);interfaceLegada.scale(1.2,1.2);
-        if(proximo!=null)etiqueta(interfaceLegada,"E  "+proximo.nome(),480,515);
+        if(proximo!=null && painel.isEmpty() && mundo.getDialogo().isEmpty())
+            etiqueta(interfaceLegada,(usandoControle?"A — ":"E — ")+proximo.nome(),480,mundo.naCasaLia()?489:515);
         g.dispose();g=interfaceLegada;
         if(mundo.isIntroducao())introducao(g);
         else if(!mundo.getHeroi().personagemVivo())telaFinal(g,false);
         else if(mundo.isVitoria())telaFinal(g,true);
+        else if(MenuCasaLia.aberto(mundo))menuCasa.desenhar(g,mundo,usandoControle);
         else if(!mundo.getDialogo().isEmpty())dialogo(g);
         else if(!painel.isEmpty())sobreposicao(g);
+        double fade=mundo.opacidadeResidencia();
+        if(fade>0){g.setColor(new Color(5,8,13,(int)(255*fade)));g.fillRect(-60,0,1080,600);}
         g.dispose();
+        milissegundosPintura=(System.nanoTime()-inicioPintura)/1e6;
+        pinturas++;double janela=(System.nanoTime()-amostraFps)/1e9;
+        if(janela>=1){pinturasPorSegundo=pinturas/janela;pinturas=0;amostraFps=System.nanoTime();}
     }
     private void corte(Graphics2D g,CorpoPlataforma corpo){
         double t=Math.max(0,Math.min(1,(mundo.getAtaqueTempo()-.1)/.22));
@@ -179,6 +294,8 @@ public final class PainelAventura extends JPanel {
     }
     private void pontos(Graphics2D g){
         for(RegiaoEldoria.Ponto p:mundo.getMapa().pontos()){
+            if(p.tipo().equals("interior"))continue;
+            if(p.tipo().equals("selo")&&!mundo.getFatos().contains("grom"))continue;
             int x=(int)p.x(),y=(int)p.y();boolean feito=mundo.getFatos().contains(p.id());
             if(p.tipo().equals("npc")||p.tipo().equals("loja")){
                 if(p.id().equals("irmao")&&mundo.getFatos().contains("tomas"))continue;
@@ -240,14 +357,19 @@ public final class PainelAventura extends JPanel {
             java.util.List<Item> itens=mundo.getBolsa().listarItens();int inicio=Math.max(0,selecionado-7);
             for(int i=inicio;i<Math.min(itens.size(),inicio+8);i++){
                 int y=195+(i-inicio)*35;Item item=itens.get(i);g.setColor(i==selecionado?new Color(65,89,101):new Color(25,43,58));g.fillRoundRect(75,y,810,30,5,5);
-                texto(g,(item instanceof Arma?"[ARMA] ":"[POCAO] ")+item.getNome()+(item==mundo.getBolsa().getArmaEquipada()?"  EQUIPADA":"")+"  +"+(item instanceof Arma?((Arma)item).getBonusAtaque()+" ataque":((Pocao)item).getQuantidadeCura()+" vida"),88,y+21,13,TEXTO);
+                String rotulo;
+                if(item instanceof Arma arma)rotulo="[ARMA] "+item.getNome()+"  +"+arma.getBonusAtaque()+" ataque"+(item==mundo.getBolsa().getArmaEquipada()?"  EQUIPADA":"");
+                else if(item instanceof Pocao pocao)rotulo="[POÇÃO] "+item.getNome()+"  +"+pocao.getQuantidadeCura()+" vida";
+                else if(item instanceof Alimento)rotulo="[ALIMENTO] "+item.getNome()+"  "+item.getDescricao();
+                else rotulo="[INGREDIENTE] "+item.getNome();
+                texto(g,rotulo,88,y+21,13,TEXTO);
             }
             texto(g,"SETAS selecionam / ENTER ou clique usa ou equipa. Ataque total: "+mundo.getBolsa().getAtaqueTotal(),76,515,13,OURO);
             texto(g,"Moedas: "+mundo.getMoedas()+"   Armas nao acumulam bonus ao reequipar.",76,543,13,TEXTO);
         }else{
             String[] nomes={"ELDORIA","FLORESTA","CAVERNA","RUINAS","GROM"};int[][] pos={{90,270},{330,270},{330,405},{590,270},{790,270}};
             g.setColor(new Color(106,137,140));g.setStroke(new BasicStroke(3));g.drawLine(140,290,835,290);g.drawLine(380,290,380,425);
-            for(int i=0;i<5;i++){int px=pos[i][0],py=pos[i][1];g.setColor(i==mundo.getMapa().id()?new Color(85,138,133):new Color(38,61,77));g.fillRoundRect(px,py,120,45,8,8);texto(g,nomes[i],px+10,py+27,13,TEXTO);}
+            for(int i=0;i<5;i++){int px=pos[i][0],py=pos[i][1];g.setColor(i==(mundo.naCasaLia()?0:mundo.getMapa().id())?new Color(85,138,133):new Color(38,61,77));g.fillRoundRect(px,py,120,45,8,8);texto(g,nomes[i],px+10,py+27,13,TEXTO);}
             texto(g,"Exploracao da trilha: "+(int)(mundo.getCorpo().x/mundo.getMapa().largura()*100)+"%  |  E nas placas muda de area",76,495,13,OURO);
             texto(g,"Rotas fisicas conectadas. A caverna e as plataformas escondem recompensas.",76,527,13,TEXTO);
         }

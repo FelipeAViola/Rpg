@@ -1,0 +1,164 @@
+{
+  "folders": [
+    {
+      "name": "Ecos do Veu",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "godotTools.lsp.serverHost": "127.0.0.1",
+    "godotTools.lsp.serverPort": 6005,
+    "godotTools.lsp.headless": false,
+    "search.exclude": {
+      "**/.godot/**": true,
+      "**/builds/**": true
+    },
+    "files.exclude": {
+      "**/.godot": true
+    },
+    "[gdscript]": {
+      "editor.insertSpaces": false,
+      "editor.tabSize": 4
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "geequlim.godot-tools"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Ecos do Veu - executar e depurar",
+        "type": "godot",
+        "request": "launch",
+        "project": "${workspaceFolder}",
+        "scene": "main",
+        "address": "127.0.0.1",
+        "port": 6007
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Godot: abrir editor",
+        "type": "process",
+        "command": "${config:godotTools.editorPath.godot4}",
+        "args": [
+          "--editor",
+          "--path",
+          "${workspaceFolder}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Godot: executar jogo",
+        "type": "process",
+        "command": "${config:godotTools.editorPath.godot4}",
+        "args": [
+          "--path",
+          "${workspaceFolder}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Godot: importar e conferir scripts",
+        "type": "process",
+        "command": "${config:godotTools.editorPath.godot4}",
+        "args": [
+          "--headless",
+          "--editor",
+          "--path",
+          "${workspaceFolder}",
+          "--import",
+          "--quit"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Godot: testar regras e campanha",
+        "type": "process",
+        "command": "${config:godotTools.editorPath.godot4}",
+        "args": [
+          "--headless",
+          "--path",
+          "${workspaceFolder}",
+          "--script",
+          "res://tests/run_tests.gd"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Godot: testar paineis",
+        "type": "process",
+        "command": "${config:godotTools.editorPath.godot4}",
+        "args": [
+          "--headless",
+          "--path",
+          "${workspaceFolder}",
+          "--script",
+          "res://tests/ui_layout.gd"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Godot: testar modo classico",
+        "type": "process",
+        "command": "${config:godotTools.editorPath.godot4}",
+        "args": [
+          "--headless",
+          "--path",
+          "${workspaceFolder}",
+          "--script",
+          "res://tests/classic_campaign.gd"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      }
+    ]
+  }
+}

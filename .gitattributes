@@ -1,2 +1,14 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+*.java text eol=lf
+*.cs text eol=lf
+*.gd text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.godot text eol=lf
+*.tscn text eol=lf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary

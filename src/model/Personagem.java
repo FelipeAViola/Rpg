@@ -42,6 +42,12 @@ public abstract class Personagem {
         return (this.vida > 0);
     }
 
+    public void recuperarVida(int quantidade) {
+        if (personagemVivo() && quantidade > 0) {
+            vida = (int)Math.min(vidaTotal, (long)vida + quantidade);
+        }
+    }
+
     public String getNome(){
         return this.nome;
     }

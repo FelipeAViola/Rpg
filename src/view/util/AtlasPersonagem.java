@@ -11,6 +11,7 @@ public final class AtlasPersonagem {
     private final BufferedImage[][] quadros = new BufferedImage[4][8];
     private final int[][] x = new int[4][8], y = new int[4][8];
     private final double escala;
+    private final PoseCama poseCama;
 
     public static synchronized AtlasPersonagem obter(boolean mago) {
         return CACHE.computeIfAbsent(mago, AtlasPersonagem::new);
@@ -32,6 +33,11 @@ public final class AtlasPersonagem {
             y[l][c] = base;
         }
         escala = 72.0 / Math.max(1, y[0][0]);
+        poseCama = new PoseCama(quadros[0][0], mago, escala, x[0][0], y[0][0]);
+    }
+
+    void desenharCama(Graphics2D g,double x,double base,double pose,double tempo) {
+        poseCama.desenhar(g,x,base,pose,tempo);
     }
 
     public void desenhar(Graphics2D original, int linha, int coluna, double centro, double base,

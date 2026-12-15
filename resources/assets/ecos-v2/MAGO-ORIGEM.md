@@ -1,6 +1,6 @@
 # Atlas do Mago — primeira entrega 3.0
 
-Arquivo usado pelo jogo: `mago-atlas.png`. Gerado com a ferramenta integrada **imagegen**, com fundo transparente. A imagem local `guerreiro-atlas.png` foi fornecida somente como referencia de acabamento, proporcoes e iluminacao. Nao houve download de arte comercial. O original foi preservado em `C:/Users/arthu/.codex/generated_images/01a1e79c-ff4f-7f83-afb3-e8096453ca2d/exec-1d4946ee-0324-4b24-bf3c-65a2d28beaa1.png`.
+Arquivo usado pelo jogo: `mago-atlas.png`. Gerado com a ferramenta integrada **imagegen**, com fundo transparente. A imagem local `guerreiro-atlas.png` foi fornecida somente como referencia de acabamento, proporcoes e iluminacao. Nao houve download de arte comercial. O original foi preservado em `[pasta-local]/.codex/generated_images/01a1e79c-ff4f-7f83-afb3-e8096453ca2d/exec-1d4946ee-0324-4b24-bf3c-65a2d28beaa1.png`.
 
 Grade proporcional 8 x 4. Linha 0: repouso; linha 1: locomocao; linha 2: conjuracoes terrestre basica, especial e aerea; linha 3: salto, queda, aterrissagem, esquiva, defesa, dano e derrota. O leitor calcula recortes e ancoras uma vez. O resultado gerado requer limpeza artistica manual: nao e animacao final comercial. Algumas poses de repouso sao muito semelhantes, corrida compartilha a caminhada e meditacao compartilha a defesa com efeito proprio.
 

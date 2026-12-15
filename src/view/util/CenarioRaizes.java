@@ -36,8 +36,8 @@ public final class CenarioRaizes {
             camada.drawImage(arvore(Math.floorMod(i,4)),pos,0,null); camada.dispose();
         }
         if (mapa.tema().equals("vila")) {
-            // Conserva as casas funcionais do capitulo, com uma camada de luz adicional.
-            for (int i = 0; i < 5; i++) casa(g,180+i*430-(int)camera,350);
+            CenarioCasaLia.fachada(g,RegiaoEldoria.PORTA_LIA-(int)camera);
+            for (int i = 1; i < 5; i++) casa(g,180+i*430-(int)camera,350);
         }
         if(efeitos)for (int i = 0; i < 34; i++) {
             double a = tempo*.65+i*2.3;

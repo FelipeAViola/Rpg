@@ -1,0 +1,87 @@
+{
+  "observacao": "Baseline anterior a correcao. Logpoints nao suspensivos em ArteGrom; harness abre painel real com estados controlados e save temporario.",
+  "status": "running",
+  "breakpointErrorsTail": [],
+  "tracepointOutputsTail": [
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991673,
+      "timestampIso": "2026-11-18T23:19:51.673Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=0 base=500.0 y=340.0 vy=0.0 chao=true estado=PATRULHA atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991673,
+      "timestampIso": "2026-11-18T23:19:51.673Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=2 base=500.0 y=340.0 vy=0.0 chao=true estado=PREPARACAO atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991673,
+      "timestampIso": "2026-11-18T23:19:51.673Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=3 base=500.0 y=340.0 vy=0.0 chao=true estado=RECUPERACAO atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991777,
+      "timestampIso": "2026-11-18T23:19:51.777Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=0 base=500.0 y=340.0 vy=0.0 chao=true estado=PATRULHA atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991777,
+      "timestampIso": "2026-11-18T23:19:51.777Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=4 base=500.0 y=340.0 vy=0.0 chao=true estado=RECUPERACAO atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991777,
+      "timestampIso": "2026-11-18T23:19:51.777Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=0 base=500.0 y=340.0 vy=0.0 chao=true estado=PATRULHA atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991777,
+      "timestampIso": "2026-11-18T23:19:51.777Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=2 base=500.0 y=340.0 vy=0.0 chao=true estado=PREPARACAO atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    },
+    {
+      "type": "TRACEPOINT_OUTPUT",
+      "timestampMs": 1795043991777,
+      "timestampIso": "2026-11-18T23:19:51.777Z",
+      "sessionId": "GromChaoSonda",
+      "message": "GROM quadro=3 base=500.0 y=340.0 vy=0.0 chao=true estado=RECUPERACAO atlas=1774x887 respiracao=0\n",
+      "breakpointId": "line|file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java|27",
+      "filePath": "file://[pasta-local]/IdeaProjects/Trabalho_Rpg/src/view/util/ArteGrom.java",
+      "line": 28
+    }
+  ]
+}

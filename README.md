@@ -1,106 +1,118 @@
-# Ecos do Veu — A Guerra dos Treze Selos
+<div align="center">
 
-RPG academico em Java2D/Swing, integrado ao Trabalho_Rpg. Esta entrega implementa o **primeiro capitulo jogavel**, nao uma campanha concluida de treze chefes. O modo classico permanece acessivel pelo menu principal.
+# Ecos do Véu
+### A Guerra dos Treze Selos
 
-A revisao visual usa tela logica **1280 x 720**, janela redimensionavel com letterbox, atlas do guerreiro, cenario em camadas e HUD compacto. Veja o [relatorio da reformulacao](docs/REFORMA_VISUAL.md) e as [capturas reais](docs/capturas/combate-v2.png).
+**Um RPG 2D de fantasia sombria — exploração, memória e escolhas em um mundo marcado por selos.**
 
-A primeira entrega incremental **3.0** acrescenta atlas proprio do Mago, conjuracoes sincronizadas, efeitos distintos, retrato e selecao animada para as duas classes. A atualizacao completa ainda esta em desenvolvimento. Veja [implementacao, testes, arquivos e pendencias](docs/ECOS_3_0.md) e a [nova selecao](docs/capturas/selecao-v3.png).
+[Começar a jogar](#executar-a-versão-principal) · [Como o save funciona](docs/SALVAMENTO.md) · [Versões](#qual-versão-está-aqui) · [Próximos passos](docs/ROADMAP.md)
 
-## Executar
+![Java](https://img.shields.io/badge/Principal-Java%202D-9b6b37?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-em%20desenvolvimento-476650?style=flat-square)
+![Godot](https://img.shields.io/badge/Port-Godot%204-478cbf?style=flat-square)
+![Planejado](https://img.shields.io/badge/Planejado-C%23%20%2B%20MonoGame-7d527f?style=flat-square)
 
-Requer **JDK 17 ou superior**, sem bibliotecas externas. O IntelliJ deste computador esta configurado com OpenJDK 27. No IntelliJ, abra `src/Main.java` e clique no triangulo verde ao lado de `main`, ou selecione **Ecos do Veu** na lista de execucao e clique em Run. O modulo `Trabalho_Rpg` inclui `resources` automaticamente; a configuracao compartilhada em `.run` usa a raiz do projeto como diretorio de trabalho. Se o projeto ja estava aberto durante a atualizacao, aguarde a sincronizacao ou reabra o projeto.
+</div>
 
-No PowerShell, na raiz do projeto:
+![Grom, Guardião das Raízes: captura real do laboratório de combate](docs/capturas/grom-7-garra-execucao.png)
+
+> Captura real de um ensaio controlado do jogo Java. O laboratório permite observar ataques e fases; a imagem não representa uma campanha inteira percorrida manualmente.
+
+## O jogo
+
+Assuma o papel de **Guerreiro ou Mago**, explore Eldoria, ajude seus habitantes e enfrente **Grom, Guardião das Raízes**. Entre a vila, a floresta, a caverna, as ruínas e o santuário, encontre missões, atalhos, equipamentos e decisões sobre o destino do primeiro selo.
+
+O projeto nasceu como um trabalho de programação orientada a objetos em Java. O modo clássico por turnos continua disponível, ao lado da aventura lateral em tempo real. Esta organização reúne as linhas de desenvolvimento recuperadas sem misturar suas implementações.
+
+## O que já funciona na versão principal
+
+- **Duas classes jogáveis:** espada, defesa e fúria do Guerreiro; conjurações, mana, fogo e gelo do Mago.
+- **Exploração lateral:** pulo variável, corrida, esquiva, plataformas, combate temporal e checkpoints.
+- **Grom 7.0:** rig articulado, 11 ataques, três fases, sinais de preparação, núcleo vulnerável e laboratório de combate.
+- **Casa de Lia:** ambiente interno, cama, despensa, receitas, ingredientes e refeições no inventário.
+- **Progressão:** missões de NPCs, armas, poções, moedas e duas conclusões para o primeiro capítulo.
+- **Persistência local:** continuar a jornada, validação de dados e cópia de segurança do último save válido.
+
+A campanha principal ainda **não contém treze chefes concluídos**. Balanceamento humano, acabamento final e a migração futura continuam em desenvolvimento.
+
+<table>
+<tr><td><img src="docs/capturas/casa-lia-receitas.png" alt="Receitas na Casa de Lia" width="620"></td><td><img src="docs/capturas/selecao-v3.png" alt="Seleção de Guerreiro e Mago" width="620"></td></tr>
+<tr><td>Casa de Lia: cozinhar e descansar.</td><td>Guerreiro ou Mago: estilos distintos de combate.</td></tr>
+</table>
+
+## Qual versão está aqui?
+
+| Local | Tecnologia | Conteúdo e situação |
+| --- | --- | --- |
+| **Raiz deste repositório** | **Java2D / Swing** | **Versão principal recebida da pasta do computador:** primeiro capítulo, Casa de Lia e Grom 7.0. |
+| [`archive/java-tres-capitulos/`](archive/java-tres-capitulos/) | Java2D / Swing | Outra linha da campanha: três capítulos, Grom, Véspera e Arquivista. Preservada separadamente. |
+| [`godot/`](godot/) | Godot 4 / GDScript | Adaptação da campanha de três capítulos, com instruções e integração VS Code. Não inclui automaticamente o novo Grom/Casa de Lia da raiz. |
+| [`archive/unity/`](archive/unity/) | Unity / C# | Adaptação histórica; mantida para consulta, sem validação atual no Unity. |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | C# / MonoGame WindowsDX / DirectX 11 | **Planejamento da próxima etapa.** Não foi encontrado projeto MonoGame compilável nos arquivos recebidos. IDE escolhida: Visual Studio Community 2026. |
+
+Os saves dessas linhas não devem ser tratados como intercambiáveis. Veja a [origem dos arquivos](docs/ORIGEM_DAS_VERSOES.md) e a [documentação do salvamento](docs/SALVAMENTO.md).
+
+## Executar a versão principal
+
+Instale um **JDK 17 ou superior**. Para o adaptador de controle Xbox/XInput no Windows, use **JDK 22 ou superior**. O jogo Java não exige Unity, Godot, MonoGame ou banco de dados instalado.
+
+No PowerShell, dentro da pasta do repositório:
 
 ```powershell
 .\executar.ps1
-.\executar.ps1 -Testar
-.\executar.ps1 -Testar -Empacotar
 ```
 
-Para repetir o roteiro grafico: `executar.ps1 -TestarInterface`. Exige desktop ativo, abre uma janela e controla temporariamente mouse/teclado por `Robot`; tambem atualiza as capturas em `docs/capturas`. Os testes normais nao fazem isso.
-
-O script procura o JDK em `JAVA_HOME`, no PATH e em `%USERPROFILE%/.jdks`. Compila com `--release 17`. `-SomenteCompilar` apenas compila. A demonstracao executavel fica em `out/EcosDoVeu-demo.jar`:
+Para apenas compilar, testar ou gerar o JAR:
 
 ```powershell
-java -jar out/EcosDoVeu-demo.jar
+.\executar.ps1 -SomenteCompilar
+.\executar.ps1 -Testar
+.\executar.ps1 -Testar -Empacotar
+java --enable-native-access=ALL-UNNAMED -jar out/EcosDoVeu-demo.jar
 ```
 
-Se o `java` do PATH for o antigo Java 8, use o `bin/java.exe` do JDK configurado no IntelliJ. Nao e necessario modificar globalmente o Java do computador.
+Se a política do PowerShell bloquear o script, revise a política local antes de executá-lo. O script usa `JAVA_HOME`, o JDK disponível no PATH ou um JDK em `%USERPROFILE%/.jdks`.
 
-## Controles do modo de acao
+Também é possível abrir `src/Main.java` em uma IDE Java, incluindo `resources` no classpath e usando a raiz como diretório de trabalho. Para Linux/macOS, o [script de verificação](scripts/verificar-java.sh) compila e roda os testes sem interface.
 
-| Entrada | Acao |
+**Para o port Godot:** importe [`godot/project.godot`](godot/project.godot) no Godot 4 e execute o projeto. Veja os detalhes no [guia do port](godot/README.md).
+
+## Controles essenciais
+
+| Tecla | Ação |
 | --- | --- |
-| A / D, esquerda / direita | Andar |
-| Espaco | Pular; manter pressionado sobe mais |
-| S / baixo + espaco | Descer plataformas atravessaveis |
+| A / D ou ← / → | Andar |
+| Espaço | Pular |
 | Shift | Esquivar ao pressionar; correr ao manter |
-| J | Ataque; tres golpes consecutivos aumentam o dano do terceiro |
-| K | Especial: giro do guerreiro / fogo do mago |
-| U | Especial congelante do mago (30 mana) |
-| L | Defesa; escudo do guerreiro protege a frente |
-| H | Consumir uma pocao de vida |
-| R | Meditar como mago (+30 mana, com intervalo) |
-| E | Conversar, investigar, descansar, mudar de area |
-| I | Inventario: setas e Enter ou clique para usar/equipar |
-| O | Diario de missoes |
-| M | Mapa das conexoes |
-| Esc | Pausa e configuracoes |
-| 1 / 2 / 3 | Escolher uma resposta no dialogo |
-| F11 | Alternar tela cheia |
-| Z / X, na pausa | Ajustar separadamente efeitos sonoros / musica |
-| V, na pausa | Ligar ou desligar efeitos ambientais |
+| J / K / L | Ataque / especial / defesa |
+| U / R | Gelo / meditação do Mago |
+| E | Interagir, conversar e descansar |
+| H / I | Poção / inventário |
+| O / M | Diário / mapa |
+| Esc / F11 | Pausa / tela cheia |
 
-Os menus suspendem a simulacao. Ao perder o foco da janela o jogo pausa. A dificuldade, os volumes e os efeitos ambientais podem ser alterados na pausa; remapeamento livre ainda nao foi implementado. Essas preferencias de apresentacao valem para a sessao atual. As telas classicas sao mantidas centralizadas em seu tamanho original.
+A Casa de Lia usa **E**, setas e **Enter** para suas interações. O adaptador XInput está implementado para Windows/Java 22+, mas o hardware não foi testado nesta consolidação. Controles completos e particularidades estão no [guia Java](docs/JAVA.md).
 
-## Primeiro capitulo
+## Organização do código
 
-- Eldoria: Lia oferece o resgate de Tomas; Borin forja uma arma; Mira vende pocoes, cura e recompensa duas ervas lunares. Hospedaria restaura recursos e marca checkpoint.
-- Floresta: grupos com ataques espacados, arqueiro, inimigo protegido, criatura veloz, plataformas altas com erva e bau, um precipicio atravessavel e uma fogueira.
-- Caverna: Tomas, inimigo conjurador, criatura voadora, arma numa rota elevada, miniboss Sentinela do Eco e a memoria protegida por ele.
-- Ruinas: inimigos, atalho para Eldoria, checkpoint e acesso ao santuario.
-- Grom: apresentacao, investida continua, ondas de choque, raizes precedidas por marcas no chao; abaixo de metade da vida mais raizes, investida maior e ataque adicional elevado. Ao vencer, interaja com o selo para escolher restaurar o selo ou libertar a memoria do guardiao. As duas escolhas tem conclusoes diferentes neste capitulo.
+| Pasta | Responsabilidade |
+| --- | --- |
+| `src/model/` | Personagens, itens, mapas, física e poses. |
+| `src/controller/` | Campanha, combate, IA, regras e laboratório de Grom. |
+| `src/view/` | Telas, entrada, desenho e interface Swing/Java2D. |
+| `src/persistence/` | Leitura, validação e gravação do save local. |
+| `resources/` | Imagens, atlas e documentos de origem dos recursos. |
+| `tests/` | Verificações automatizadas de sistemas e apresentação. |
+| `docs/` | Relatórios, capturas, créditos e planos de desenvolvimento. |
+| `archive/` | Linhas anteriores preservadas. |
 
-Para percorrer o capitulo: fale com Lia, visite a floresta e a caverna, resgate Tomas, derrote a Sentinela e recolha a memoria. A passagem das ruinas para o santuario esta livre, sem exigir runas ou a memoria da caverna. Descanse antes da arena e enfrente Grom. Volte a Lia e Mira para entregar as missoes secundarias quando desejar. Os objetos coletados e inimigos derrotados nao fornecem recompensas repetidas.
+## Documentação e colaboração
 
-## Arquitetura e preservacao
+- [Save: formato, backup, morte e diferenças entre versões](docs/SALVAMENTO.md)
+- [Grom 7.0: combate, fases, testes e limites](docs/GROM_7_0_COMBATE.md)
+- [Validação desta consolidação](docs/VALIDACAO.md)
+- [Plano em duas etapas e prompts para desenvolvimento com IA](docs/PROMPTS_DESENVOLVIMENTO.md)
+- [Como contribuir](CONTRIBUTING.md) · [Histórico desta organização](CHANGELOG.md)
+- [Créditos, imagens de referência e licenças](docs/RECURSOS_E_CREDITOS.md)
 
-- `model`: as classes originais `Personagem`, `Guerreiro`, `Mago`, `Monstro`, `Esqueleto`, `Necromante`, `Demonio`, `Dragao`, `Inventario`, `Item`, `Pocao` e `Arma` permanecem. `GuardiaoRaizes` e um novo subtipo de `Monstro`. `CorpoPlataforma` resolve fisica e colisoes; `RegiaoEldoria` define mapas e encontros por IDs estaveis.
-- `controller/GerenciadorJogo`: preserva integralmente o fluxo por turnos. Acrescenta uma sessao de `MundoAcao`, que compoe o mesmo heroi, usa a progressao existente e separa atualizacao de mundo de renderizacao.
-- `controller/MundoAcao`: controla combate temporal, hitboxes, IA, projeteis, recursos, interacoes, missoes e checkpoints. O adaptador privado `Impacto` recebe o resultado dos metodos polimorficos originais; o dano so e aplicado ao alvo real na janela ativa ou quando um projetil colide. Isso evita contra-ataques automaticos e gasto de mana duplicado ao atingir grupos.
-- `Inventario` e utilizado de verdade: suas pocoes curam o heroi e sao consumidas; sua arma equipada aumenta o dano, sem acumular bonus ao reequipar.
-- `persistence/GerenciadorSave`: a classe anteriormente vazia agora valida e grava dados versionados. Nao usa serializacao de objetos Java. Novos setters de restauracao em `Mago` e `Guerreiro` validam recursos para carga e checkpoint, preservando os metodos existentes.
-- `view/PainelAventura`: entrada, camera horizontal suavizada e desenho. Timer Swing solicita quadros; a simulacao avanca com passo fixo de 1/120 s e a fisica subdivide o movimento. Colisoes nao dependem da velocidade de pintura.
-- `view/PainelInicioEcos`: menu do novo modo, continuar, dificuldade, audio e acesso ao classico. A selecao de classe original e reutilizada.
-- `view/util/ArteEcos` e `AudioEcos`: arte procedural articulada e efeitos sonoros sintetizados, sem downloads.
-- `view/util/CenarioRaizes`: fundo original, camadas intermediarias, terreno estatico em cache, vegetacao e neblina independentes.
-- `view/util/AnimadorPersonagem`: controlador de estados e leitura do atlas; ancora dos pes por quadro e transicoes curtas. A execucao visual segue os tempos do ataque real.
-- `view/util/HudAventura`: retrato, barras, temas, habilidades e minimapa; `Viewport` compartilha a transformacao entre desenho e mouse.
-- O modo classico e seu inventario textual continuam separados por compatibilidade. Saves novos se referem apenas ao modo lateral. Nao existe conversao de partidas antigas, pois o GerenciadorSave anterior nao tinha implementacao.
-
-## Save e morte
-
-`saves/ecos-do-veu.properties` guarda classe, nome, XP, vida, mana/furia, moedas, arma equipada, itens, fatos de missoes, objetos recolhidos, inimigos derrotados, dificuldade, posicao e checkpoint. Ha salvamento em transicoes, descanso, entregas e escolhas; tambem existe salvar na pausa.
-
-A escrita usa arquivo temporario seguido de troca atomica quando suportada. A ultima versao valida fica em `.bak`. Carga invalida apresenta uma mensagem e preserva a sessao ativa; o backup nao e carregado silenciosamente. Para recupera-lo, copie o `.bak` para o nome original com o jogo fechado.
-
-Morte custa 15% das moedas e permite voltar ao ultimo descanso com vida e mana restauradas. Itens, missoes e recompensas ja obtidas sao preservados. Inimigos derrotados permanecem derrotados neste capitulo para evitar repeticao e exploracao de recompensas.
-
-A mochila reserva espaco para armas de missao. Ao atingir o limite de consumiveis, pocoes dadas como recompensa sao convertidas em 10 moedas; o comerciante interrompe a venda. A forja nao cobra para substituir uma arma que ja seja superior a sua melhoria.
-
-## Testes e limites desta entrega
-
-`ItensInventarioTeste` preserva os testes anteriores. `AcaoTeste` cobre fisica, pulo variavel, coyote time, jump buffering, paredes, plataformas, integracao de itens/armas, janela de dano, projeteis, recursos, esquiva, invulnerabilidade, dificuldade, transicoes, missoes, enigma, checkpoints, saves invalidos, backup, ambos os padroes/fases de Grom e as duas conclusoes do capitulo. Os testes usam arquivos temporarios e nao alteram saves do jogador.
-
-Os testes de roteiro posicionam o personagem nos pontos de interacao e isolam inimigos em alguns testes de acerto; nao substituem uma sessao humana completa para avaliar diversao, dificuldade ou todos os saltos. O fluxo grafico tambem foi exercitado com `Robot` (teclado real). A meta de apresentacao e aproximadamente 60 FPS; ainda nao ha medicao formal em computadores diversos.
-
-Ainda faltam os outros doze chefes e regioes, a conclusao da campanha de treze selos, escalada em escadas, habilidades desbloqueaveis, veneno/sangramento, configuracao livre de teclas, uma paisagem sonora final, mais enigmas e animacoes finais do elenco. Ha fogo e congelamento no primeiro capitulo, alem de trilhas sintetizadas para vila, exploracao, caverna e chefe. O limite atual e nivel 4, reutilizando os limiares do projeto original. Nao e uma versao pronta para comercializacao.
-
-O desenvolvimento seguinte deve expandir os sistemas validados de mapas, encontros, objetivos e chefes, mantendo conteudo novo jogavel antes de anunciar cada regiao. A ordem planejada dos demais confrontos e Tharok, Morghul, Varkhan, Seraphis, Ymir, Nereida, Vaelith, Darius, Azrath, Aetherion, Eco do Protagonista e Malachar. Esses confrontos ainda nao possuem implementacao.
-
-## Recursos e licencas
-
-A arte procedural de `ArteEcos` e os sinais sonoros de `AudioEcos` foram criados neste desenvolvimento, sem imagens ou audios de jogos comerciais. O modo classico e a selecao original ainda utilizam os PNGs preexistentes em `resources/assets`; o repositorio nao informa autores/licencas desses arquivos. Sua procedencia precisa ser documentada ou os recursos substituidos antes de distribuicao comercial. Nenhuma licenca de terceiros foi presumida. Fontes utilizam familias logicas da JVM.
-
-O fundo novo e o atlas do guerreiro estao em `resources/assets/ecos-v2`; foram gerados com a ferramenta integrada imagegen, sem recursos externos de jogos comerciais. [Origem, limitacoes e prompts completos](resources/assets/ecos-v2/ORIGEM.md). O mago, os NPCs e os monstros ainda usam arte procedural provisoria, aprimorada nesta revisao.
+O projeto é acadêmico e experimental. Tornar o código público não atribui automaticamente uma licença de software ou de arte: consulte os créditos antes de reutilizar materiais.

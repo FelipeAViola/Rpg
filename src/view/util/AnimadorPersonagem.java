@@ -93,6 +93,47 @@ public final class AnimadorPersonagem {
         g.dispose();
     }
 
+    public boolean desenharAcaoResidencia(Graphics2D original, MundoAcao mundo) {
+        var acao=mundo.getAcaoResidencia();
+        double t=mundo.getTempoResidencia();
+        double pose=mundo.poseCama();
+        if (pose>0) {
+            CorpoPlataforma corpo=mundo.getCorpo();
+            float mistura=(float)Math.min(1,pose/.18);
+            AtlasPersonagem atlas=AtlasPersonagem.obter(mundo.isMago());
+            atlas.desenhar(original,0,0,corpo.centroX(),corpo.base(),1,1,1-mistura);
+            Graphics2D g=(Graphics2D)original.create();
+            g.setComposite(AlphaComposite.SrcOver.derive(mistura));
+            if (pose>1) {
+                // A borda do colchão sobe no primeiro plano à medida que as pernas entram na cama.
+                double borda=500-47*(pose-1);
+                g.clip(new java.awt.geom.Rectangle2D.Double(corpo.centroX()-90,360,180,borda-360));
+            }
+            atlas.desenharCama(g,corpo.centroX(),corpo.base(),pose,t);
+            g.dispose();
+            return true;
+        }
+        boolean comendo=acao==MundoAcao.AcaoResidencia.COMER
+                || (acao==MundoAcao.AcaoResidencia.PREPARAR_E_COMER && t>.94);
+        boolean cozinhando=acao==MundoAcao.AcaoResidencia.COZINHAR
+                || acao==MundoAcao.AcaoResidencia.PREPARAR_E_COMER;
+        if (!comendo && !cozinhando) return false;
+        Graphics2D g=(Graphics2D)original.create();
+        g.translate(mundo.getCorpo().centroX(),mundo.getCorpo().base());
+        int lado=mundo.getCorpo().centroX()>482?-1:1;
+        g.scale(lado,1);
+        g.setColor(new Color(0,0,0,75));g.fillOval(-22,-4,44,8);
+        g.rotate(Math.sin(t*9)*.065,.0,-15);
+        quadro(g,comendo?0:3,comendo?(int)(t*6)%8:4,1);
+        if (comendo) {
+            int y=-44-(int)(9*Math.sin(t*7));
+            g.setColor(new Color(89,52,36));g.fillArc(6,y,17,10,180,180);
+            g.setColor(new Color(238,189,115));g.drawOval(6,y+3,17,4);
+        }
+        g.dispose();
+        return true;
+    }
+
     private void quadro(Graphics2D g, int l, int c, float opacidade) {
         AtlasPersonagem.obter(mago).desenhar(g, l, c, 0, 0, 1, 1, opacidade);
     }

@@ -42,10 +42,15 @@ public final class HudAventura {
         minimapa(g,mundo,tema);
         for(MundoAcao.Inimigo i:mundo.getInimigos())if(i.chefe()&&i.vivo()){
             texto(g,"GROM, GUARDIAO DAS RAIZES",452,40,15,tema.brilho());
-            texto(g,i.personagem.getVida()<i.personagem.getVidaTotal()/2?"II  A IRA DAS RAIZES":"I  O JURAMENTO",518,58,10,Color.WHITE);
+            texto(g,i.fase()==3?"III  CORACAO EXPOSTO":i.fase()==2?"II  CORRUPCAO CRESCENTE":"I  DESPERTAR",518,58,10,Color.WHITE);
             barra(g,430,68,400,12,i.personagem.getVida()/(double)i.personagem.getVidaTotal(),new Color(182,80,83),tema);
             ornamento(g,422,61,416,26,tema);
+            if(i.grom!=null){
+                texto(g,i.grom.vulneravel()?"NUCLEO EXPOSTO — CONTRA-ATAQUE":i.grom.estado()==CombateGrom.Estado.DESPERTANDO?"ENTER para pular o despertar":i.grom.estado().toString().replace('_',' '),500,105,11,i.grom.vulneravel()?new Color(136,255,215):tema.brilho());
+            }
         }
+        if(mundo.isLaboratorioGrom())texto(g,"LAB GROM / sem save  F3 caixas  F4 fase  F5 reiniciar  F6 ataque  F8 pular",260,630,12,Color.CYAN);
+        for(var i:mundo.getInimigos())if(i.grom!=null&&i.grom.estado()==CombateGrom.Estado.MORRENDO)texto(g,"O guardiao cede...  ENTER para pular",460,110,14,tema.brilho());
         if(!ultimaMensagem.equals(mundo.getMensagem())){ultimaMensagem=mundo.getMensagem();mensagemDesde=tempo;}
         if(tempo-mensagemDesde<7){
             g.setColor(new Color(8,20,28,165));g.fillRoundRect(24,130,690,28,6,6);
@@ -66,6 +71,7 @@ public final class HudAventura {
             g.setColor(new Color(115,146,128));g.fillRect(x+9+(int)(b.x()*sx),y+9+(int)(b.y()*.09),Math.max(2,(int)(b.largura()*sx)),3);
         }
         for(RegiaoEldoria.Ponto p:m.getMapa().pontos()){
+            if(p.tipo().equals("selo")&&!m.getFatos().contains("grom"))continue;
             if(m.getFatos().contains(p.id())&&!p.tipo().equals("saida"))continue;
             if(p.id().equals("irmao")&&m.getFatos().contains("tomas"))continue;
             g.setColor(p.tipo().equals("saida")?new Color(153,203,217):tema.brilho());
@@ -77,7 +83,7 @@ public final class HudAventura {
         int px=x+9+(int)(m.getCorpo().centroX()*sx),py=y+3+(int)(m.getCorpo().base()*.09);
         g.setColor(new Color(205,249,235));g.fillPolygon(new int[]{px,px+4,px,px-4},new int[]{py-5,py,py+5,py},4);
         texto(g,m.getMapa().nome(),x,111,13,tema.brilho());
-        String objetivo=!m.getFatos().contains("grom")?"Encontre o primeiro guardiao":"Recolha o primeiro selo";
+        String objetivo=m.naCasaLia()?"Vila de Eldoria":!m.getFatos().contains("grom")?"Encontre o primeiro guardiao":"Recolha o primeiro selo";
         texto(g,objetivo,x,127,10,new Color(190,206,198));
     }
 

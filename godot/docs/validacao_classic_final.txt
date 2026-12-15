@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+CLASSICO: Guerreiro; estado victory; sala 6; vida 123; turnos 29
+CLASSICO: Mago; estado victory; sala 6; vida 66; turnos 22

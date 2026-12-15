@@ -1,25 +1,40 @@
+# Compilados e pacotes gerados
 *.class
-bin/
-build/
+*.jar
+*.exe
+*.zip
+**/out/
+**/bin/
+**/obj/
+**/build/
+# IDEs e caches locais
 .idea/
 *.iml
-.vscode/
+.vs/
 .settings/
 .classpath
-.projectout/
-
-out/
-**/out/
-saves/
-
-# Configurações locais e arquivos gerados
-.idea/
-out/
-target/
-saves/
+.project
+**/.godot/
+*.import
+**/Library/
+**/Temp/
+**/Logs/
+**/UserSettings/
+node_modules/
+# Progresso pessoal, backups e segredos
+**/saves/
+*.bak
+*.tmp
+*.log
 .env
 .env.*
 !.env.example
-env
-env.*
-*.log
+*.pem
+*.pfx
+*.key
+.DS_Store
+Thumbs.db
+
+# Sequências reconstruídas a partir das partes originais
+/docs/capturas/grom-chao-antes-estados.gif
+/docs/capturas/grom-chao-depois-estados.gif

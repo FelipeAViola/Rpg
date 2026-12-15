@@ -62,9 +62,37 @@ public class Inventario {
             usarPocao(nome);
         } else if (item instanceof Arma) {
             equiparArma(nome);
+        } else if (item instanceof Alimento alimento) {
+            consumirAlimento(alimento);
         } else {
             throw new IllegalArgumentException("Este tipo de item não pode ser utilizado.");
         }
+    }
+
+    public long quantidade(Ingrediente.Tipo tipo) {
+        return itens.stream().filter(i -> i instanceof Ingrediente ingrediente && ingrediente.tipo() == tipo).count();
+    }
+
+    public boolean temIngredientes(Alimento.Receita receita) {
+        return receita.ingredientes().stream().allMatch(tipo ->
+                quantidade(tipo) >= Collections.frequency(receita.ingredientes(), tipo));
+    }
+
+    public boolean preparar(Alimento.Receita receita, boolean consumir) {
+        if (!temIngredientes(receita) || (consumir && !receita.podeConsumir(dono))) return false;
+        for (Ingrediente.Tipo tipo : receita.ingredientes()) {
+            Item ingrediente = itens.stream()
+                    .filter(i -> i instanceof Ingrediente unidade && unidade.tipo() == tipo)
+                    .findFirst().orElseThrow();
+            itens.remove(ingrediente);
+        }
+        if (consumir) receita.recuperar(dono);
+        else adicionarItem(new Alimento(receita));
+        return true;
+    }
+
+    public boolean consumirAlimento(Alimento alimento) {
+        return itens.contains(alimento) && alimento.receita().recuperar(dono) && itens.remove(alimento);
     }
 
     /** Consome uma unidade apenas quando houve recuperação de vida. */

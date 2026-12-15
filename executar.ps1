@@ -1,4 +1,4 @@
-param([switch]$Testar, [switch]$TestarInterface, [switch]$Empacotar, [switch]$SomenteCompilar)
+param([switch]$Testar, [switch]$TestarInterface, [switch]$TestarCasaVisual, [switch]$Empacotar, [switch]$SomenteCompilar)
 $ErrorActionPreference = 'Stop'
 $raizProjeto = $PSScriptRoot
 $pastaJdk = $env:JAVA_HOME
@@ -21,18 +21,22 @@ $fontesEcos = @(Get-ChildItem (Join-Path $raizProjeto 'src') -Recurse -Filter *.
 if ($LASTEXITCODE -ne 0) { throw 'Compilacao falhou.' }
 Push-Location $raizProjeto
 try {
-    if ($Testar -or $TestarInterface) {
+    if ($Testar -or $TestarInterface -or $TestarCasaVisual) {
         New-Item -ItemType Directory -Force $testesEcos | Out-Null
         $fontesTesteEcos = @(Get-ChildItem (Join-Path $raizProjeto 'tests') -Filter *.java | ForEach-Object FullName)
         & $javacEcos --release 17 -encoding UTF-8 -cp $classesEcos -d $testesEcos @fontesTesteEcos
         if ($LASTEXITCODE -ne 0) { throw 'Compilacao dos testes falhou.' }
-        if ($Testar) { foreach ($testeEcos in @('ItensInventarioTeste', 'AcaoTeste', 'ApresentacaoTeste', 'MagoVisualTeste')) {
+        if ($Testar) { foreach ($testeEcos in @('ItensInventarioTeste', 'AcaoTeste', 'CasaLiaTeste', 'ApresentacaoTeste', 'MagoVisualTeste', 'VegetaisTeste', 'SoldadoVisualTeste', 'GromSoloTeste', 'GromCombateTeste', 'GromBalanceamentoTeste')) {
             & $javaEcos '-Dfile.encoding=UTF-8' -cp "$classesEcos;$testesEcos;resources" $testeEcos
             if ($LASTEXITCODE -ne 0) { throw "Falha em $testeEcos" }
         } }
         if ($TestarInterface) {
             & $javaEcos '-Dfile.encoding=UTF-8' -cp "$classesEcos;$testesEcos;resources" InterfaceVisualTeste
             if ($LASTEXITCODE -ne 0) { throw 'Falha no teste grafico.' }
+        }
+        if ($TestarCasaVisual) {
+            & $javaEcos '--enable-native-access=ALL-UNNAMED' '-Dfile.encoding=UTF-8' -cp "$classesEcos;$testesEcos;resources" CasaLiaVisualTeste
+            if ($LASTEXITCODE -ne 0) { throw 'Falha no teste grafico da casa de Lia.' }
         }
     }
     if ($Empacotar) {
@@ -41,8 +45,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Empacotamento falhou.' }
         Write-Output "Demonstracao criada: $jarEcos"
     }
-    if (-not $Testar -and -not $TestarInterface -and -not $Empacotar -and -not $SomenteCompilar) {
-        & $javaEcos '-Dfile.encoding=UTF-8' -cp "$classesEcos;resources" Main
+    if (-not $Testar -and -not $TestarInterface -and -not $TestarCasaVisual -and -not $Empacotar -and -not $SomenteCompilar) {
+        & $javaEcos '--enable-native-access=ALL-UNNAMED' '-Dfile.encoding=UTF-8' -cp "$classesEcos;resources" Main
         if ($LASTEXITCODE -ne 0) { throw 'O jogo encerrou com erro.' }
     }
 } finally { Pop-Location }

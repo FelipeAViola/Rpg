@@ -1,0 +1,2 @@
+Pasta de destino do executavel Windows, quando voce exportar pelo Godot.
+A execucao pelo F5 nao depende dos modelos de exportacao.

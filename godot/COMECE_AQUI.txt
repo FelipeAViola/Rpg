@@ -1,0 +1,9 @@
+ECOS DO VEU - GODOT
+
+1. No Windows, clique com o botao direito neste ZIP e escolha Extrair Tudo.
+2. Extraia para uma pasta nova.
+3. Abra o Godot e clique em Importar.
+4. Selecione o arquivo project.godot da pasta extraida (nao o ZIP).
+5. Escolha Importar e editar, aguarde as imagens e pressione F5.
+
+Leia README.md para controles e instrucoes completas.

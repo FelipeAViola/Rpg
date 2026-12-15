@@ -34,7 +34,7 @@ public final class EfeitosMagia {
             g.dispose();g = (Graphics2D)original.create();
         }
         // A mesma condicao utilizada por ferir(): defesa requer energia para absorver um golpe.
-        if (m.getComandos().defender && m.getEnergia() >= 15 && m.getHeroi().personagemVivo()) {
+        if (m.isDefesaAtiva() && m.getHeroi().personagemVivo()) {
             g.translate(x,y+4);
             g.setColor(new Color(126,174,255,25));g.fillOval(-35,-39,70,78);
             g.setColor(new Color(164,207,255,180));g.setStroke(new BasicStroke(2));
@@ -54,7 +54,20 @@ public final class EfeitosMagia {
 
     public static void projetil(Graphics2D original, MundoAcao.Projetil p, double tempo) {
         Graphics2D g=(Graphics2D)original.create();
-        g.translate(p.x,p.y);g.rotate(Math.atan2(p.vy,p.vx));
+        g.translate(p.x,p.y);
+        if(p.deGrom&&p.elemento.equals("onda-grom"))g.scale(p.vx<0?-1:1,1);
+        else g.rotate(Math.atan2(p.vy,p.vx));
+        if(p.deGrom){
+            if(p.elemento.equals("onda-grom")){
+                AtlasGromEfeitos.desenhar(g,7,0,12,44,28);
+            }else if(p.elemento.equals("veneno-grom")){
+                g.setColor(new Color(164,103,190,50));g.fillOval(-15,-12,30,24);AtlasGromEfeitos.esporo(g);
+            }else{
+                for(int n=0;n<5;n++){g.setColor(new Color(110,209,152,90-n*15));g.drawLine(-n*7,-2,-n*7-12,1);}
+                AtlasGromEfeitos.desenhar(g,3,0,7,40,14);
+            }
+            g.dispose();return;
+        }
         Color cor=p.hostil?new Color(226,109,136):cor(p.elemento);
         for(int k=7;k>=1;k--) {
             int raio=Math.max(2,10-k);
@@ -64,7 +77,10 @@ public final class EfeitosMagia {
         }
         g.setColor(new Color(cor.getRed(),cor.getGreen(),cor.getBlue(),40));g.fillOval(-17,-17,34,34);
         g.setColor(cor);
-        if(p.elemento.equals("gelo")) {
+        if(p.elemento.equals("espinho")) {
+            g.setColor(new Color(156,202,99));g.fillPolygon(new int[]{17,-9,-5,-9},new int[]{0,-5,0,5},4);
+            g.setColor(new Color(230,246,177));g.drawLine(-5,0,14,0);
+        } else if(p.elemento.equals("gelo")) {
             Path2D cristal=new Path2D.Double();cristal.moveTo(16,0);cristal.lineTo(-7,-7);
             cristal.lineTo(-13,0);cristal.lineTo(-7,7);cristal.closePath();g.fill(cristal);
             g.setColor(Color.WHITE);g.drawLine(-9,0,13,0);

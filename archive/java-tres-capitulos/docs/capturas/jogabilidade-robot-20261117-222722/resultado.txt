@@ -1,0 +1,16 @@
+Herói atacou alvo!
+Herói 20 de fúria gerada pelo ataque! Raiva atual: 20/100!
+Herói atacou alvo!
+Herói 20 de fúria gerada pelo ataque! Raiva atual: 40/100!
+Herói atacou alvo!
+Herói 20 de fúria gerada pelo ataque! Raiva atual: 60/100!
+Herói atacou alvo!
+Herói 20 de fúria gerada pelo ataque! Raiva atual: 80/100!
+IA parou a 83.5 unidades do herói.
+Herói atacou alvo!
+Herói 20 de fúria gerada pelo ataque! Raiva atual: 100/100!
+Errante do Veu recebeu 27 de dano. 
+Vida restante: 13/40
+OK: 35 estados observados por Robot. Capturas em [pasta local do projeto omitida]
+
+Nota da consolidação: caminho pessoal removido; resultados históricos mantidos.
